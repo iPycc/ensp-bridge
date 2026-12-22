@@ -1,0 +1,37 @@
+name: Build eNSP Bridge release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the x86 libraries and x64 installer
+        shell: pwsh
+        run: .\build.ps1 -Version $env:RELEASE_TAG
+
+      - name: Attach the installer and both standalone DLLs
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $installer = Get-Item -LiteralPath '.\out\ensp-Bridge.exe' -ErrorAction Stop
+          $releaseExe = Join-Path $installer.DirectoryName "ensp-bridge-v$($installer.VersionInfo.ProductVersion).exe"
+          [IO.File]::Copy($installer.FullName, $releaseExe)
+          $assets = Get-Item -LiteralPath $releaseExe, '.\out\VBox52.dll', '.\out\LabNet.dll' -ErrorAction Stop
+          $exe = (Get-Command -Name gh.exe).Source
+          $argList = @('release', 'upload', $env:RELEASE_TAG) + $assets.FullName + @('--repo', $env:GITHUB_REPOSITORY)
+          & $exe @argList
+          $code = $LASTEXITCODE
+          exit $code
