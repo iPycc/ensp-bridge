@@ -1,0 +1,17 @@
+# Local build output and shortcuts
+/out/
+/EnspBridge.exe
+/ensp-Bridge.exe
+/results/
+*.lnk
+__pycache__/
+*.pyc
+.vs/
+
+# Appliance disks and machine-specific state stay on the host.
+*.vdi
+*.vbox
+*.vbox-prev
+*.sav
+/backup/
+/research/
