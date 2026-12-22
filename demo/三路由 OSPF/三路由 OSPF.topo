@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UNICODE" ?>
+<topo version="1.3.00.100">
+    <devices>
+        <dev id="7906442F-4D79-4281-8D97-AF24B7624E77" name="R1" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-79-06-00" com_port="29000" bootmode="0" cx="120.000000" cy="210.000000" edit_left="147" edit_top="264">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+        <dev id="2FFC6241-6E19-42DD-9B61-C928A1F5DF81" name="R2" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-2F-FC-40" com_port="29001" bootmode="0" cx="375.000000" cy="210.000000" edit_left="402" edit_top="264">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+        <dev id="FAA5B713-4363-4F0E-966C-224B14768AE8" name="R3" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-FA-A5-80" com_port="29002" bootmode="0" cx="630.000000" cy="210.000000" edit_left="657" edit_top="264">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+    </devices>
+    <lines>
+        <line srcDeviceID="7906442F-4D79-4281-8D97-AF24B7624E77" destDeviceID="2FFC6241-6E19-42DD-9B61-C928A1F5DF81">
+            <interfacePair lineName="Copper" srcIndex="0" srcBoundRectIsMoved="0" srcBoundRect_X="190.183762" srcBoundRect_Y="237.000000" srcOffset_X="0.000000" srcOffset_Y="0.000000" tarIndex="0" tarBoundRectIsMoved="0" tarBoundRect_X="358.816223" tarBoundRect_Y="237.000000" tarOffset_X="0.000000" tarOffset_Y="0.000000" />
+        </line>
+        <line srcDeviceID="2FFC6241-6E19-42DD-9B61-C928A1F5DF81" destDeviceID="FAA5B713-4363-4F0E-966C-224B14768AE8">
+            <interfacePair lineName="Copper" srcIndex="1" srcBoundRectIsMoved="0" srcBoundRect_X="445.183777" srcBoundRect_Y="237.000000" srcOffset_X="0.000000" srcOffset_Y="0.000000" tarIndex="0" tarBoundRectIsMoved="0" tarBoundRect_X="613.816223" tarBoundRect_Y="237.000000" tarOffset_X="0.000000" tarOffset_Y="0.000000" />
+        </line>
+    </lines>
+    <shapes />
+    <txttips />
+</topo>
